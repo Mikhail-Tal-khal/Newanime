@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MamaRide – Account Deletion (Step by Step)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --primary:#2b8659; --primary-dark:#1f6b4a; --accent:#ff6b00;
+      --light:#f8f9fa; --dark:#2c3e50; --gray:#718096; --gray-light:#e2e8f0;
+    }
+    body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f5f7f9; color:#2c3e50; line-height:1.6; padding-top:64px; }
+    .container { max-width:1000px; margin:0 auto; padding:0 20px; }
+    header { position:fixed; top:0; left:0; right:0; z-index:10; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+    .header-content { display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .logo { display:flex; align-items:center; color:var(--primary); font-weight:700; font-size:22px; text-decoration:none; }
+    .logo i { margin-right:10px; font-size:24px; }
+    .updated { color:var(--gray); font-size:14px; }
+    .page { background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.06); padding:36px; margin:36px 0; }
+    h1 { color:var(--primary); font-size:30px; margin-bottom:10px; }
+    .breadcrumb { color:var(--gray); font-size:14px; margin-bottom:18px; }
+    h2 { color:var(--primary-dark); margin:26px 0 12px; border-bottom:2px solid var(--gray-light); padding-bottom:8px; }
+    p { margin-bottom:12px; }
+    .steps { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
+    figure { background:#fff; border:1px solid var(--gray-light); border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.04); }
+    figure img { width:100%; height:auto; display:block; }
+    figcaption { padding:10px 12px; font-size:14px; color:#2c3e50; border-top:1px solid var(--gray-light); }
+    .note { background:#f0f9f4; border-left:4px solid var(--primary); padding:14px 16px; border-radius:8px; margin:16px 0; }
+    ul { margin:10px 0 18px 20px; }
+    li { margin-bottom:8px; }
+    .contact { background:var(--light); border-left:4px solid var(--primary); padding:16px; border-radius:10px; margin-top:16px; }
+    footer { background:var(--dark); color:#fff; text-align:center; padding:26px 0; margin-top:40px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-top:10px; }
+    .footer-links a { color:#fff; text-decoration:none; }
+    .footer-links a:hover { text-decoration:underline; }
+    @media (max-width:480px) {
+      .page { padding:22px 16px; }
+      h1 { font-size:24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a class="logo" href="/"><i class="fas fa-car-side"></i> MamaRide</a>
+        <div class="updated">Last updated: September 08, 2025</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="page">
+      <h1>Account & Data Deletion</h1>
+      <p>You can permanently delete your MamaRide account at any time. Deleting your account erases your personal data from our systems (subject to legal retention requirements) and disables access to the app.</p>
+      <div class="breadcrumb">Path: <strong>Account</strong> &gt; <strong>Account &amp; Security</strong> &gt; <strong>Delete Account</strong></div>
+
+      <h2>Step-by-step (with screenshots)</h2>
+      <div class="steps">
+        <figure>
+          <img src="/src/icons/step-1-account-tab.png" alt="Account tab showing profile and settings list">
+          <figcaption><strong>Step 1.</strong> Open the <em>Account</em> tab on the bottom navigation.</figcaption>
+        </figure>
+        <figure>
+          <img src="/src/icons/step-2-account-security.png" alt="Account & Security screen with delete option">
+          <figcaption><strong>Step 2.</strong> Tap <em>Account &amp; Security</em>, then select <em>Delete Account</em>.</figcaption>
+        </figure>
+        <figure>
+          <img src="/src/icons/step-3-confirm-delete.png" alt="Delete confirmation modal">
+          <figcaption><strong>Step 3.</strong> Review the warning, then tap <em>Yes, Delete</em> to confirm. This action is <strong>permanent</strong>.</figcaption>
+        </figure>
+      </div>
+
+      <div class="note">
+        <p><strong>Tip:</strong> If you only need a break, choose <em>Deactivate Account</em> instead. You can reactivate later by signing back in.</p>
+      </div>
+
+      <h2>What gets deleted</h2>
+      <ul>
+        <li>Profile data (name, email/phone, profile photo), saved addresses, preferences.</li>
+        <li>Access tokens and device sessions.</li>
+        <li>Ride history and payments are removed unless we must retain certain financial records for up to 3 years to comply with law and prevent fraud.</li>
+      </ul>
+
+      <h2>After deletion</h2>
+      <ul>
+        <li>You will be signed out and can no longer use the account.</li>
+        <li>Residual backups may persist for a short period but are automatically purged on rotation.</li>
+        <li>We may retain <em>anonymized</em> analytics that cannot identify you.</li>
+      </ul>
+
+      <h2>Need help or want to delete by email?</h2>
+      <div class="contact">
+        <p>Contact our Data Protection Officer:</p>
+        <p>Email: <a href="mailto:privacy@mamaride.co.ke">privacy@mamaride.co.ke</a></p>
+        <p>Phone: +254 700 123 456</p>
+      </div>
+
+      <h2>Compliance</h2>
+      <p>Processing of deletion requests complies with the Kenya Data Protection Act (2019), the African Union Convention on Cyber Security &amp; Personal Data Protection (Malabo Convention), and Google Play Data Safety requirements.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 MamaRide Ltd. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="safety.html">Safety</a>
+        <a href="account-deletion.html">Account Deletion</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9fafb;
+  color: #333;
+}
+
+/* Hero Section */
+.safety-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4rem 2rem;
+  background: #fff;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 300px;
+  padding-right: 2rem;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.hero-img {
+  min-width: 20px;
+  text-align: center;
+}
+
+.hero-img img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* Alternating Sections */
+.safety-sections {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.safety-block {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+  align-items: center;
+}
+
+.safety-block.reverse {
+  flex-direction: row-reverse;
+}
+
+.safety-block .text {
+  flex: 1;
+  min-width: 300px;
+  padding: 1rem 2rem;
+}
+
+.safety-block h2 {
+  color: #25d366;
+  margin-bottom: 1rem;
+}
+
+.safety-block p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.safety-block ul {
+  list-style: none;
+  padding: 0;
+}
+
+.safety-block li {
+  margin-bottom: 0.6rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.safety-block li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #25d366;
+  font-weight: bold;
+}
+
+.safety-block .image {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+}
+
+.safety-block .image img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* Footer */
+.safety-footer {
+  background: #222;
+  color: #ccc;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}

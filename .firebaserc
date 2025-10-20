@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "mama-ride-mombasa"
+  },
+  "targets": {
+    "mama-ride-mombasa": {
+      "hosting": {
+        "main-web": [
+          "mama-ride-mombasa"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

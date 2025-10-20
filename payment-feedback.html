@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Feedback</title>
+    <style>
+        body,
+        html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-check {
+            font-size: 60px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+    <div id="loading" class="centered">
+        <div class="loader"></div>
+        <div>Verifying payment...</div>
+    </div>
+    <div id="success" class="centered hidden">
+        <div class="success-check">&#10004;</div>
+        <div>Payment Successful!</div>
+    </div>
+    <script>
+        // 1. Show loading element at the center (already in HTML)
+
+        // 2. Get query params (reference) from the url
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+        const reference = getQueryParam('reference');
+
+        // 4. Get secret key from Firestore
+        // TODO: Replace with your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDPmb87tIq8teJ1t9p0hhQEbqiMIU_O2tE",
+            authDomain: "mama-ride-mombasa.firebaseapp.com",
+            projectId: "mama-ride-mombasa",
+            storageBucket: "mama-ride-mombasa.firebasestorage.app",
+            messagingSenderId: "369377293734",
+            appId: "1:369377293734:web:a5d3b1d8cb3aaedb0e4b67",
+            measurementId: "G-HXGLM2CRP9"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        async function getPaystackSecretKey() {
+            // TODO: Replace with your collection and document path
+            const docRef = db.collection('configs').doc('paystack');
+            const doc = await docRef.get();
+            if (doc.exists) {
+                return doc.data().secretKey;
+            }
+            throw new Error('Secret key not found');
+        }
+
+        // 3. Use reference to make an api call to paystack
+        async function verifyPayment(reference, secretKey) {
+            const url = `https://api.paystack.co/transaction/verify/${reference}`;
+            const res = await fetch(url, {
+                headers: {
+                    'Authorization': `Bearer ${secretKey}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            return res.json();
+        }
+
+        // 5. Update paymentInfo in Firestore
+        async function updatePaymentInfo(reference, amount, currency) {
+            const rideSessionRef = db.collection('ride_sessions').doc(reference);
+            const sessionDoc = await rideSessionRef.get();
+
+            let paymentInfo = {
+                amount: amount || 0,
+                currency: currency || "KES",
+                discount: 0,
+                status: "PAID",
+                transactionID: reference.toUpperCase()
+            };
+
+            if (sessionDoc.exists) {
+                const existingData = sessionDoc.data();
+                if (existingData.paymentInfo) {
+                    paymentInfo = {
+                        ...existingData.paymentInfo,
+                        status: "PAID",
+                        transactionID: reference.toUpperCase()
+                    };
+                }
+            }
+
+            await rideSessionRef.update({ paymentInfo });
+            console.log("Payment info updated:", paymentInfo);
+        }
+
+        async function main() {
+            try {
+                if (!reference) throw new Error('Reference not found in URL');
+                const secretKey = await getPaystackSecretKey();
+                const result = await verifyPayment(reference, secretKey);
+
+                // 6. If payment was successful, show check mark and text
+                if (result.status && result.data && result.data.status === 'success') {
+                    // Update ride session paymentInfo status here
+                    await updatePaymentInfo(reference, result.data.amount / 100, result.data.currency);
+
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('success').classList.remove('hidden');
+                } else {
+                    document.getElementById('loading').innerHTML = '<div>Payment verification failed.</div>';
+                }
+            } catch (err) {
+                document.getElementById('loading').innerHTML = `<div>Error: ${err.message}</div>`;
+            }
+        }
+
+        window.onload = main;
+    </script>
+</body>
+
+</html>
